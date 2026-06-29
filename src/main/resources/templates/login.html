@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - YZY</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<div id="head">
+    <div class="logo">
+        <a th:href="@{/}"><img th:src="@{/img/logo.jpg}" alt="Logo"></a>
+    </div>
+    <ul class="nav">
+        <li><a th:href="@{/login}">LOGIN</a></li>
+        <li><a th:href="@{/register}">JOIN</a></li>
+        <li><a th:href="@{/cart/list}"><img th:src="@{/img/cart.jpg}" alt="Cart" style="width: 40px; height: 40px; vertical-align: middle;"></a></li>
+    </ul>
+</div>
+
+<div id="contents">
+    <div class="login-container">
+        <div class="login-box">
+            <p style="font-size: 2em; font-weight: bold; margin-bottom: 30px; text-align: left;">LOGIN</p>
+
+            <!-- 에러 메시지 표시 영역 -->
+            <div th:if="${loginError}" style="color: red; margin-bottom: 15px; font-size: 0.9em; text-align: left; font-weight: bold;" th:text="${loginError}">
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="input-group">
+                    <input type="text" name="id" placeholder="ID" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" name="password" placeholder="PASSWORD" required>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button type="submit" style="width: 45%; margin-right: 5%;">LOGIN</button>
+                    <button type="button" onclick="location.href='/register'" style="width: 45%; background-color: #f4f4f4; color: #333;">JOIN</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="foot">
+    <ul class="imformation">
+        <li><p>Company. 00000</p></li>
+        <li><p>Business License. 00000</p></li>
+        <li><p>Address. 00000</p></li>
+        <li><p>Call. 00000</p></li>
+        <li><p>Email. 00000</p></li>
+    </ul>
+    <p class="copyright">
+        <a th:href="@{/}">ⓒ 2026. name All rights reserved.</a>
+    </p>
+    <ul class="guide">
+        <li><a href="#">GUIDE</a></li>
+        <li><a href="#">TERMS</a></li>
+        <li><a href="#">PRIVACY</a></li>
+        <li><a href="#">CHECK</a></li>
+    </ul>
+</div>
+</body>
+</html>

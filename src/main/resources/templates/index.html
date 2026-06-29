@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Project - Home</title>
+    <link rel="stylesheet" th:href="@{/css/first.css}">
+</head>
+<body>
+    <div id="head">
+        <div class="logo">
+            <a href="/"><img th:src="@{/img/logo.jpg}" alt="Logo"></a>
+        </div>
+        <ul class="nav">
+            <li th:if="${session.loginMember == null}"><a href="/login">LOGIN</a></li>
+            <li th:if="${session.loginMember != null}"><a href="/logout">LOGOUT</a></li>
+            <li><a href="/register">JOIN</a></li>
+            <li><a href="/cart/list"><img th:src="@{/img/cart.jpg}" alt="Cart" style="width: 30px; height: 30px; vertical-align: middle;"></a></li>
+        </ul>
+    </div>
+
+    <div id="contents">
+        <h2 style="text-align: center; margin-top: 20px;" th:if="${session.loginMember != null}">
+            <span th:text="${session.loginMember.name}">Name</span>님 환영합니다.
+        </h2>
+        <ul class="table">
+            <li th:each="item, iterStat : ${items}" th:class="'item' + ${iterStat.count}">
+                <a th:href="@{'/item/' + ${item.id}}">
+                    <img th:src="@{'/img/' + ${item.image}}" th:alt="${item.name}">
+                    <div class="item-info">
+                        <span th:text="${item.name}" style="font-weight: bold; font-size: 20px;">Item Name</span><br>
+                        <span th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')} + '원'">Price</span><br>
+                        <strong style="margin-top: 10px; display: inline-block; color: #666;">[ VIEW DETAIL ]</strong>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="foot">
+        <ul class="imformation">
+            <li><p>Company. 00000</p></li>
+            <li><p>Business License. 00000</p></li>
+            <li><p>Address. 00000</p></li>
+            <li><p>Call. 00000</p></li>
+            <li><p>Email. 00000</p></li>
+        </ul>
+        <p class="copyright">
+            <a href="/">ⓒ 2026. name All rights reserved.</a>
+        </p>
+        <ul class="guide">
+            <li><a href="#">GUIDE</a></li>
+            <li><a href="#">TERMS</a></li>
+            <li><a href="#">PRIVACY</a></li>
+            <li><a href="#">CHECK</a></li>
+        </ul>
+    </div>
+</body>
+</html>

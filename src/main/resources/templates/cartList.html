@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart List</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <style>
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .cart-table th, .cart-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        .cart-table th {
+            background-color: #f4f4f4;
+        }
+        .total-box {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="head">
+        <div class="logo">
+            <a href="/"><img th:src="@{/img/logo.jpg}" alt="Logo"></a>
+        </div>
+        <ul class="nav">
+            <li th:if="${session.loginMember == null}"><a href="/login">LOGIN</a></li>
+            <li th:if="${session.loginMember != null}"><a href="/logout">LOGOUT</a></li>
+            <li><a href="/register">JOIN</a></li>
+            <li><a href="/cart/list"><img th:src="@{/img/cart.jpg}" alt="Cart" style="width: 30px; height: 30px; vertical-align: middle;"></a></li>
+        </ul>
+    </div>
+
+    <div id="contents">
+        <div class="login-container">
+            <div class="login-box" style="height: auto; min-height: 500px;">
+                <p>MY CART</p>
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Size</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="cartItem : ${cart}">
+                            <td th:text="${cartItem.item.name}">Name</td>
+                            <td th:text="${cartItem.size}">Size</td>
+                            <td th:text="'₩' + ${#numbers.formatDecimal(cartItem.item.price, 0, 'COMMA', 0, 'POINT')}">Price</td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(cart)}">
+                            <td colspan="3">Cart is empty.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="total-box" th:if="${not #lists.isEmpty(cart)}">
+                    Total: <span th:text="'₩' + ${#numbers.formatDecimal(total, 0, 'COMMA', 0, 'POINT')}">₩0</span>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button type="button" onclick="location.href='/'">CONTINUE SHOPPING</button>
+                    <button type="button" th:if="${not #lists.isEmpty(cart)}" onclick="location.href='/cart/order'">ORDER NOW</button>
+                    <button type="button" onclick="location.href='/cart/clear'">CLEAR CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="foot">
+        <ul class="imformation">
+            <li><p>Company. 00000</p></li>
+            <li><p>Business License. 00000</p></li>
+            <li><p>Address. 00000</p></li>
+            <li><p>Call. 00000</p></li>
+            <li><p>Email. 00000</p></li>
+        </ul>
+        <p class="copyright">
+            <a href="/">ⓒ 2026. name All rights reserved.</a>
+        </p>
+        <ul class="guide">
+            <li><a href="#">GUIDE</a></li>
+            <li><a href="#">TERMS</a></li>
+            <li><a href="#">PRIVACY</a></li>
+            <li><a href="#">CHECK</a></li>
+        </ul>
+    </div>
+</body>
+</html>

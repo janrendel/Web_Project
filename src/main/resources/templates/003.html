@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YZY - 003</title>
+    <link rel="stylesheet" th:href="@{/css/003.css}">
+</head>
+<body>
+    <div id="head">
+        <div class="logo">
+            <a th:href="@{/}"><img th:src="@{/img/logo.jpg}" alt="logo"></a>
+        </div>
+        <ul class="nav">
+            <li th:if="${session.loginMember == null}"><a th:href="@{/login}">LOGIN</a></li>
+            <li th:if="${session.loginMember != null}"><a th:href="@{/logout}">LOGOUT</a></li>
+            <li><a th:href="@{/register}">JOIN</a></li>
+            <li><a th:href="@{/cart/list}"><img th:src="@{/img/cart.jpg}" alt="cart" style="width: 60px; height: 60px;"></a></li>
+        </ul>
+    </div>
+    <div id="contents">
+        <div class="product-details">
+            <div class="product-image">
+                <img th:src="@{/img/003-0.jpg}" alt="item1">
+            </div>
+            <div class="product-info">
+                <h1>YZY Product 003</h1>
+                <p class="price">₩29,000KRW</p>
+                <form th:action="@{/cart/add}" method="post">
+                    <input type="hidden" name="itemId" th:value="${item != null ? item.id : 3}">
+                    <div class="size-selection">
+                        <label for="size">SELECT SIZE</label>
+                        <select id="size" name="size">
+                            <option value="s">Small</option>
+                            <option value="m">Medium</option>
+                            <option value="l">Large</option>
+                            <option value="xl">X-Large</option>
+                        </select>
+                        <a href="#" class="size-guide">SIZE GUIDE</a>
+                    </div>
+                    <button type="submit" class="add-to-cart">ADD TO CART</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="foot">
+        <ul class="imformation">
+            <li><p>Company. 00000</p></li>
+            <li><p>Business License. 00000</p></li>
+            <li><p>Address. 00000</p></li>
+            <li><p>Call. 00000</p></li>
+            <li><p>Email. 00000</p></li>
+        </ul>
+        <p class="copyright">
+            <a th:href="@{/}">ⓒ 2026. name All rights reserved.</a>
+        </p>
+        <ul class="guide">
+            <li><a href="#">GUIDE</a></li>
+            <li><a href="#">TERMS</a></li>
+            <li><a href="#">PRIVACY</a></li>
+            <li><a href="#">CHECK</a></li>
+        </ul>
+    </div>
+</body>
+</html>
